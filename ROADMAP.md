@@ -9,6 +9,8 @@
 - [ ] Windows filename mapping, resumable enumeration and directory indexing.
 - [ ] Portable file reads: source and synthetic tests written; validation pending. Optimize repeated chain traversal before kernel integration.
 - [ ] Retail Xbox 360 Content and Compatibility partition probing: source and synthetic tests written; independent validation pending.
+- [ ] Portable aligned block read adapter: source and synthetic tests written; validation pending.
+- [ ] Optimize contiguous reads and add bounded transfer batching before kernel integration.
 - [ ] Safe volume exposure to Windows, other disk layouts and sector sizes.
 - [ ] WDK build and disposable VM driver registration tests.
 - [ ] Read-only mount, file reads, enumeration and volume queries.
