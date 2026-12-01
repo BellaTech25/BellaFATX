@@ -26,3 +26,12 @@ C11: `cc -std=c11 -Wall -Wextra -Werror core/allocation.c core/chain.c tests/tes
 MSVC: `cl /W4 /TC core/directory.c tests/test_directory.c /Fe:test_directory.exe` then run `test_directory.exe`.
 
 C11: `cc -std=c11 -Wall -Wextra -Werror core/directory.c tests/test_directory.c -o test_directory` then run `./test_directory`.
+
+## File reads
+`read.c` reads logical file ranges via a caller-provided partition-relative read callback. It validates the chain before reading, supports fragmented files, clamps to EOF and reports completed bytes on partial failure. The caller must enforce partition boundaries, buffer ownership and stable metadata; there is no physical I/O implementation. Revalidating the entire chain on every request is intentionally conservative and must be replaced with validated cached extents before production use.
+
+MSVC: `cl /W4 /TC core/fatx.c core/allocation.c core/chain.c core/read.c tests/test_read.c /Fe:test_read.exe` then run `test_read.exe`.
+
+C11: `cc -std=c11 -Wall -Wextra -Werror core/fatx.c core/allocation.c core/chain.c core/read.c tests/test_read.c -o test_read` then run `./test_read`.
+
+Synthetic tests supplied; not executed.
