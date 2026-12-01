@@ -19,3 +19,10 @@ Tests have not been executed. Reference: https://free60.org/System-Software/Syst
 MSVC: `cl /W4 /TC core/allocation.c core/chain.c tests/test_chain.c /Fe:test_chain.exe` then run `test_chain.exe`.
 
 C11: `cc -std=c11 -Wall -Wextra -Werror core/allocation.c core/chain.c tests/test_chain.c -o test_chain` then run `./test_chain`.
+
+## Directory entries
+`directory.c` parses individual 64-byte big-endian directory entries, with bounds checks, basic filename validation and cluster range checks. It does not enumerate directory chains, decode timestamps, or implement Windows name mapping. End/deleted marker handling and empty-file conventions require independent fixture validation. Tests supplied but not executed.
+
+MSVC: `cl /W4 /TC core/directory.c tests/test_directory.c /Fe:test_directory.exe` then run `test_directory.exe`.
+
+C11: `cc -std=c11 -Wall -Wextra -Werror core/directory.c tests/test_directory.c -o test_directory` then run `./test_directory`.
