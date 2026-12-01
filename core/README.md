@@ -3,3 +3,12 @@ Initial read-only geometry parser for Xbox 360 XTAF partitions with 512-byte log
 Reference: https://free60.org/System-Software/Systems/FATX/
 Build the synthetic test from repository root in an MSVC developer prompt: `cl /W4 /TC core/fatx.c tests/test_geometry.c /Fe:test_geometry.exe`, then run `test_geometry.exe`. Or use `cc -std=c11 -Wall -Wextra -Werror core/fatx.c tests/test_geometry.c -o test_geometry`.
 Tests supplied but not executed. Geometry must be verified against independent images before kernel integration. No writes or physical disk access.
+
+## Allocation accounting
+`allocation.c` reads big-endian FAT16/FAT32 entries and counts free clusters, excluding reserved entry zero and alignment padding. Nonzero entries count as unavailable, including reserved or damaged allocations. It is not a filesystem consistency checker. A complete table buffer covering all data-cluster entries is required; this module does not perform disk I/O. Future kernel integration should scan once and maintain coherent cached accounting.
+
+MSVC: `cl /W4 /TC core/allocation.c tests/test_allocation.c /Fe:test_allocation.exe` then run `test_allocation.exe`.
+
+C11: `cc -std=c11 -Wall -Wextra -Werror core/allocation.c tests/test_allocation.c -o test_allocation` then run `./test_allocation`.
+
+Tests have not been executed. Reference: https://free60.org/System-Software/Systems/FATX/.
