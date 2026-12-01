@@ -34,7 +34,7 @@ The diagram represents the target architecture, not a fully implemented stack.
 | Synthetic geometry tests | Written; execution pending |
 | Partition discovery and volume exposure | Planned |
 | Read-only mounting and enumeration | Planned |
-| Free-space reporting | Planned |
+| Free-space accounting | Portable FAT scanner written; tests and kernel integration pending |
 | Write support and metadata caching | Planned |
 | Signed driver release | Planned |
 
