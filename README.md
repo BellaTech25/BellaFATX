@@ -1,15 +1,72 @@
+<p align="center">
+  <img src="assets/bellafatx-banner.jpg" alt="BellaFATX — native FATX filesystem driver" width="100%">
+</p>
+
 # BellaFATX
 
-Experimental native FATX filesystem driver for Windows 10/11 x64, written in C using WDK. No WinFsp dependency. Goal: direct Xbox storage access via Windows filesystem APIs.
+![Status](https://img.shields.io/badge/status-experimental-orange)
+![Language](https://img.shields.io/badge/language-C-blue)
+![Target](https://img.shields.io/badge/target-Windows%2010%20%2F%2011%20x64-blue)
+![Mode](https://img.shields.io/badge/mode-kernel-green)
 
-## Status
-Early development. The kernel scaffold refuses mounts; no usable driver, installer or signed binary exists. Do not install on a production PC or connect valuable Xbox disks during testing.
+BellaFATX is an experimental open-source native FATX filesystem driver for Windows. Its goal is direct Xbox storage access through the Windows I/O stack, without WinFsp or a mandatory user-mode mounting application.
 
-## Goals
-Read-only FATX access first, accurate volume statistics, Xbox partition discovery, then verified write support and metadata caching. Performance targets are not measured results.
+> **Development warning:** No usable or signed driver is available yet. Do not install on a production system or use valuable physical disks for development.
 
-## Development
-Use `dev`; stable reviewed releases belong on `main`. See [AGENTS.md](AGENTS.md), [ROADMAP.md](ROADMAP.md) and [HANDOFF.md](HANDOFF.md). WDK build integration is pending.
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Windows filesystem APIs] --> B[BellaFATX.sys - WDK filesystem driver]
+    B --> C[FATX parsing and allocation core]
+    C --> D[Validated block I/O]
+    D --> E[Xbox volume or synthetic test image]
+```
+
+The diagram represents the target architecture, not a fully implemented stack.
+
+## Development status
+
+| Component | Status |
+| --- | --- |
+| Kernel registration scaffold | Source written; uncompiled |
+| FATX geometry parser | Source written; independent validation pending |
+| Synthetic geometry tests | Written; execution pending |
+| Partition discovery and volume exposure | Planned |
+| Read-only mounting and enumeration | Planned |
+| Free-space reporting | Planned |
+| Write support and metadata caching | Planned |
+| Signed driver release | Planned |
+
+## Build the portable core tests
+
+From the repository root in an MSVC developer command prompt:
+
+```bat
+cl /W4 /TC core/fatx.c tests/test_geometry.c /Fe:test_geometry.exe
+test_geometry.exe
+```
+
+Alternatively, with a C11 compiler:
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror core/fatx.c tests/test_geometry.c -o test_geometry
+./test_geometry
+```
+
+These commands compile the portable test harness, **not the kernel driver**. WDK project integration is pending.
+
+## Development workflow
+
+Use the `dev` branch for development. Reserve `main` for reviewed stable releases.
+
+- [Agent instructions](AGENTS.md)
+- [Roadmap](ROADMAP.md)
+- [Development handoff](HANDOFF.md)
+- [Portable core](core/README.md)
+
+All early tests must use synthetic images and disposable Windows virtual machines. No physical disk writes until the read-only path and subsequent write consistency tests are validated.
 
 ## License
-See LICENSE.
+
+See [LICENSE](LICENSE).
