@@ -44,3 +44,12 @@ MSVC: `cl /W4 /TC core/fatx.c core/allocation.c core/chain.c core/directory.c co
 C11: `cc -std=c11 -Wall -Wextra -Werror core/fatx.c core/allocation.c core/chain.c core/directory.c core/enumerate.c tests/test_enumerate.c -o test_enumerate` then run `./test_enumerate`.
 
 Synthetic tests supplied; not executed.
+
+## Retail partition probing
+`partition.c` probes the documented fixed offsets for Content and Xbox compatibility partitions on retail Xbox 360 disk images, validates geometry, and translates partition-relative offsets with bounds checks. Content length is derived from supplied image size; nonstandard layouts and capacity restrictions are not supported. The callback must enforce whole-image bounds and exact reads. Header recognition alone is not proof of disk identity or consistency. No automatic device discovery or physical disk I/O.
+
+MSVC: `cl /W4 /TC core/fatx.c core/partition.c tests/test_partition.c /Fe:test_partition.exe` then run `test_partition.exe`.
+
+C11: `cc -std=c11 -Wall -Wextra -Werror core/fatx.c core/partition.c tests/test_partition.c -o test_partition` then run `./test_partition`.
+
+Reference: https://free60.org/FATX/. Synthetic tests supplied; not executed.
