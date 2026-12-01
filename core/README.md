@@ -35,3 +35,12 @@ MSVC: `cl /W4 /TC core/fatx.c core/allocation.c core/chain.c core/read.c tests/t
 C11: `cc -std=c11 -Wall -Wextra -Werror core/fatx.c core/allocation.c core/chain.c core/read.c tests/test_read.c -o test_read` then run `./test_read`.
 
 Synthetic tests supplied; not executed.
+
+## Directory enumeration
+`enumerate.c` walks a validated directory chain using a caller-supplied scratch buffer and a partition-relative read callback. It visits live entries in disk order, skips deleted entries, stops on the end marker and reports completed callbacks on error. No physical I/O or Windows directory query integration is included. Geometry and FAT must remain stable; callback entry pointers are valid only during the call. Repeated full-chain validation and resumable enumeration need optimization before kernel integration.
+
+MSVC: `cl /W4 /TC core/fatx.c core/allocation.c core/chain.c core/directory.c core/enumerate.c tests/test_enumerate.c /Fe:test_enumerate.exe` then run `test_enumerate.exe`.
+
+C11: `cc -std=c11 -Wall -Wextra -Werror core/fatx.c core/allocation.c core/chain.c core/directory.c core/enumerate.c tests/test_enumerate.c -o test_enumerate` then run `./test_enumerate`.
+
+Synthetic tests supplied; not executed.
