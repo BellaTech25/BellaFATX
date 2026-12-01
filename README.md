@@ -37,6 +37,7 @@ The diagram represents the target architecture, not a fully implemented stack.
 | Portable file reads | Source and synthetic tests written; validation pending |
 | Directory enumeration | Source and synthetic tests written; validation pending |
 | Retail Xbox 360 partition probing | Source and synthetic tests written; validation pending |
+| Portable block read adapter | Source and synthetic tests written; validation pending |
 | Windows volume exposure | Planned |
 | Read-only mounting and enumeration | Planned |
 | Free-space accounting | Portable FAT scanner written; tests and kernel integration pending |
