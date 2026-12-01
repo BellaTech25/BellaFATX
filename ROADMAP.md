@@ -4,7 +4,8 @@
 - [ ] Portable FATX superblock parser and synthetic tests; verify against independent fixtures.
 - [ ] FAT geometry and free cluster accounting: source and synthetic tests written; validation pending.
 - [ ] Allocation chain traversal: bounded traversal and cycle detection written; tests pending.
-- [ ] Directory parser.
+- [ ] Directory entry parser: source and synthetic tests written; independent validation pending.
+- [ ] Directory enumeration across cluster chains and Windows filename mapping.
 - [ ] Xbox disk partition discovery and safe volume exposure to Windows.
 - [ ] WDK build and disposable VM driver registration tests.
 - [ ] Read-only mount, file reads, enumeration and volume queries.
