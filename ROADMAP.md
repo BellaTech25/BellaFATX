@@ -5,7 +5,8 @@
 - [ ] FAT geometry and free cluster accounting: source and synthetic tests written; validation pending.
 - [ ] Allocation chain traversal: bounded traversal and cycle detection written; tests pending.
 - [ ] Directory entry parser: source and synthetic tests written; independent validation pending.
-- [ ] Directory enumeration across cluster chains and Windows filename mapping.
+- [ ] Directory enumeration across cluster chains: source and synthetic tests written; validation pending.
+- [ ] Windows filename mapping, resumable enumeration and directory indexing.
 - [ ] Portable file reads: source and synthetic tests written; validation pending. Optimize repeated chain traversal before kernel integration.
 - [ ] Xbox disk partition discovery and safe volume exposure to Windows.
 - [ ] WDK build and disposable VM driver registration tests.
