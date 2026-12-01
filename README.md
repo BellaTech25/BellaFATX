@@ -34,6 +34,7 @@ The diagram represents the target architecture, not a fully implemented stack.
 | Synthetic geometry tests | Written; execution pending |
 | Allocation chain traversal | Source and synthetic tests written; validation pending |
 | Directory entry parser | Source and synthetic tests written; validation pending |
+| Portable file reads | Source and synthetic tests written; validation pending |
 | Partition discovery and volume exposure | Planned |
 | Read-only mounting and enumeration | Planned |
 | Free-space accounting | Portable FAT scanner written; tests and kernel integration pending |
