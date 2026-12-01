@@ -12,3 +12,10 @@ MSVC: `cl /W4 /TC core/allocation.c tests/test_allocation.c /Fe:test_allocation.
 C11: `cc -std=c11 -Wall -Wextra -Werror core/allocation.c tests/test_allocation.c -o test_allocation` then run `./test_allocation`.
 
 Tests have not been executed. Reference: https://free60.org/System-Software/Systems/FATX/.
+
+## Cluster chains
+`chain.c` counts a chain with bounded traversal and constant-memory cycle detection. Only canonical all-ones end markers are accepted pending independent format validation. The caller must supply a stable FAT buffer. Tests are written, not executed.
+
+MSVC: `cl /W4 /TC core/allocation.c core/chain.c tests/test_chain.c /Fe:test_chain.exe` then run `test_chain.exe`.
+
+C11: `cc -std=c11 -Wall -Wextra -Werror core/allocation.c core/chain.c tests/test_chain.c -o test_chain` then run `./test_chain`.
