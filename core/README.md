@@ -53,3 +53,12 @@ MSVC: `cl /W4 /TC core/fatx.c core/partition.c tests/test_partition.c /Fe:test_p
 C11: `cc -std=c11 -Wall -Wextra -Werror core/fatx.c core/partition.c tests/test_partition.c -o test_partition` then run `./test_partition`.
 
 Reference: https://free60.org/FATX/. Synthetic tests supplied; not executed.
+
+## Block read adapter
+`blockio.c` translates arbitrary byte-range reads to exact aligned 512-byte or 4096-byte backend sector reads using caller-owned scratch memory. The partition adapter checks device and partition bounds. The caller must serialize scratch use and provide backend-compatible alignment. On error the destination may contain partial data and must not be treated as valid. This is a conservative portable implementation: it currently reads one sector at a time; batching contiguous reads is required before performance testing. The FATX geometry parser still assumes 512-byte logical sectors; 4096-byte backend support does not establish native 4Kn FATX compatibility. No Windows kernel I/O or physical disk access is implemented.
+
+MSVC: `cl /W4 /TC core/fatx.c core/partition.c core/blockio.c tests/test_blockio.c /Fe:test_blockio.exe` then run `test_blockio.exe`.
+
+C11: `cc -std=c11 -Wall -Wextra -Werror core/fatx.c core/partition.c core/blockio.c tests/test_blockio.c -o test_blockio` then run `./test_blockio`.
+
+Synthetic tests supplied; not executed.
